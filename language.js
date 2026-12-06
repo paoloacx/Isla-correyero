@@ -46,6 +46,33 @@
     navigation.appendChild(item);
   }
 
+  const headerElement = document.querySelector('header');
+  const navContainer = headerElement && headerElement.querySelector('.nav-container');
+  const navElement = navContainer && navContainer.querySelector('nav');
+  if (navContainer && navElement && !navContainer.querySelector('.nav-toggle')) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.setAttribute('aria-label', isEnglishPage ? 'Menu' : 'Menú');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span></span><span></span><span></span>';
+    navContainer.insertBefore(toggle, navElement);
+    const setOpen = (open) => {
+      headerElement.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', () => setOpen(!headerElement.classList.contains('nav-open')));
+    navElement.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 800) setOpen(false);
+    });
+  }
+
   const switchLink = document.querySelector('.language-switch');
   if (!switchLink) return;
 
